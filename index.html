@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quotation / Bill System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== LEFT PANEL ===== -->
+  <div class="panel">
+    <h2>Quotation Editor</h2>
+
+    <label>Document Type</label>
+    <select id="docType">
+      <option>QUOTATION</option>
+      <option>REVISED QUOTATION</option>
+      <option>BILL / INVOICE</option>
+    </select>
+
+    <label>Company Name</label>
+    <input id="companyName" value="Mangrove Elite Pest & Clean">
+
+    <label>Company Address</label>
+    <textarea id="companyAddress"></textarea>
+
+    <label>Client Name</label>
+    <input id="clientName">
+
+    <label>Client Address</label>
+    <textarea id="clientAddress"></textarea>
+
+    <h3>Services</h3>
+    <table id="serviceInputTable">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Amount (BDT)</th>
+          <th>❌</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <button onclick="addRow()">➕ Add Row</button>
+
+    <label>Terms & Conditions</label>
+    <textarea id="terms"></textarea>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print (A4)</button>
+  </div>
+
+  <!-- ===== RIGHT PREVIEW ===== -->
+  <div class="preview">
+    <div class="a4" id="preview">
+
+      <!-- Watermark -->
+      <img src="logo.jpeg" class="watermark">
+
+      <div class="header">
+        <img src="line_logo.png" class="logo">
+        <h1 id="pCompany"></h1>
+        <p id="pAddress"></p>
+      </div>
+
+      <div class="meta">
+        <div>
+          <strong>Ref:</strong><br>
+          <span id="pClient"></span><br>
+          <span id="pClientAddress"></span>
+        </div>
+        <div>
+          <strong>Date:</strong>
+          <span id="pDate"></span>
+        </div>
+      </div>
+
+      <h3 id="pDocType" class="doc-title"></h3>
+
+      <table class="service-table">
+        <thead>
+          <tr>
+            <th>SL</th>
+            <th>Service Description</th>
+            <th>Amount (BDT)</th>
+          </tr>
+        </thead>
+        <tbody id="previewBody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2"><strong>Total</strong></td>
+            <td id="totalAmount"></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <p><strong>Amount in Words:</strong> <span id="amountWords"></span></p>
+
+      <div class="terms">
+        <strong>Terms & Conditions:</strong>
+        <pre id="pTerms"></pre>
+      </div>
+
+      <div class="signature">
+        With Thanks,<br>
+        <strong>Mangrove Pest & Cleaning Service</strong><br><br>
+        MD. AMINUL ISLAM BABU<br>
+        Managing Director
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
